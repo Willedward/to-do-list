@@ -7,19 +7,75 @@
 </head>
 <body>
     <div id="topbar">
+        <div class="wrapper">
         <div class="topbar-title">
-            Default
+            General
         </div>
         <div class="add-todo">
             <button class = "add">+ To Do</button>
         </div>
+        </div>
+    </div>
+    <div class="dialog-form">
+        <dialog id = "form">
+            <div class="dialog-title">
+                Create To-Do List
+            </div>
+            <form method = "dialog">
+                <div class="question-wrap">
+                    <label for = "task-title" required>Title: </label>
+                    <input type = "text" id = "task-title">
+                </div>
+                <div class="question-wrap">
+                    <label for = "due-date">Due Date: </label>
+                    <input type = "date" id = "due-date" required>
+                </div>
+                <div class="question-wrap">
+                    <label for = "priority">Priority</label>
+                    <select id = "priority">
+                        <option id = "low" selected>Low</option>
+                        <option id = "med">Medium</option>
+                        <option id = "high">High</option>
+                    </select>
+                </div>
+                <div class="question-wrap">
+                    <label for = "description"></label>
+                    <textarea placeholder="Notes..." id = "description"></textarea>
+                </div>
+                <div class="question-wrap">
+                    <label for = "category-select">Select Category</label>
+                    <select id = "category-select">
+                        <option id = "General" selected>General</option>
+                    </select>
+                </div>
+                <button type = "button" class = "cancel-btn">Cancel</button>
+                <button type=  "submit">Submit</button>
+            </form>
+        </dialog>
+
     </div>
     <div id="sidebar">
         <div class="side-title">
             To Do List
         </div>
-        <div class="add-cat">
+        <div class="cat">
             <button id = "add-cat">Add Category</button>
+            <dialog id = "category">
+                <div class="cat-dialog-title">
+                    Create New Category
+                </div>
+                <form method = "dialog">
+                    <div class="question-wrap">
+                        <label for = "cat-title">
+                            Category Title
+                        </label>
+                        <input type = "text" id = "cat-title" placeholder="work" required>
+                    </div>
+                    <button type = "button" class = "cancel-btn">Cancel</button>
+                    <button type = "submit">Submit</button>
+
+                </form>
+            </dialog>
         </div>
         <ul>
             <li class = 'categories'><button class = "cat-button">Default</button></li>
