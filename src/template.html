@@ -21,7 +21,7 @@
             <div class="dialog-title">
                 Create To-Do List
             </div>
-            <form method = "dialog">
+            <form method = "dialog" id = "todo-form">
                 <div class="question-wrap">
                     <label for = "task-title" required>Title: </label>
                     <input type = "text" id = "task-title">
@@ -33,9 +33,9 @@
                 <div class="question-wrap">
                     <label for = "priority">Priority</label>
                     <select id = "priority">
-                        <option id = "low" selected>Low</option>
-                        <option id = "med">Medium</option>
-                        <option id = "high">High</option>
+                        <option value = "low" selected>Low</option>
+                        <option value = "med">Medium</option>
+                        <option value = "high">High</option>
                     </select>
                 </div>
                 <div class="question-wrap">
@@ -45,10 +45,11 @@
                 <div class="question-wrap">
                     <label for = "category-select">Select Category</label>
                     <select id = "category-select">
-                        <option id = "General" selected>General</option>
+                        <option value = "general" selected>General</option>
+                        <option value = "work">Work</option>
                     </select>
                 </div>
-                <button type = "button" class = "cancel-btn">Cancel</button>
+                <button type = "button" class = "cancel-btn" id = 'cancel1'>Cancel</button>
                 <button type=  "submit">Submit</button>
             </form>
         </dialog>
@@ -58,29 +59,32 @@
         <div class="side-title">
             To Do List
         </div>
-        <div class="cat">
+        <div class="add-cat-side">
             <button id = "add-cat">Add Category</button>
+        </div>
+        <ul>
+            <li class = 'categories'><button class = "cat-button">Default</button></li>
+        </ul>
+    </div>
+    <div class="cat">
+            
             <dialog id = "category">
                 <div class="cat-dialog-title">
                     Create New Category
                 </div>
-                <form method = "dialog">
+                <form method = "dialog" id = "cat-form">
                     <div class="question-wrap">
                         <label for = "cat-title">
                             Category Title
                         </label>
                         <input type = "text" id = "cat-title" placeholder="work" required>
                     </div>
-                    <button type = "button" class = "cancel-btn">Cancel</button>
+                    <button type = "button" class = "cancel-btn" id = 'cancel2'>Cancel</button>
                     <button type = "submit">Submit</button>
 
                 </form>
             </dialog>
         </div>
-        <ul>
-            <li class = 'categories'><button class = "cat-button">Default</button></li>
-        </ul>
-    </div>
     <div id="content">
 
     </div>

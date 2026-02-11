@@ -1,3 +1,5 @@
+//category.js
+
 import {task_lib} from './library.js';
 
 class cat{
@@ -15,7 +17,12 @@ class cat{
     }
 }
 
+(function() {
+    task_lib.push(new cat('general'));
+    task_lib.push(new cat('work'));
+
+})();
 export function add_category(name){
-    new_cat = new cat(name)
+    let new_cat = new cat(name)
     task_lib.push(new_cat);
 }
