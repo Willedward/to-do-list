@@ -7,6 +7,7 @@ class task{
         this.desc = desc;
         this.priority = priority;
         this.category = category;
+        this.id = crypto.randomUUID();
     }
 }
 

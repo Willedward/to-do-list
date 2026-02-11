@@ -15,6 +15,15 @@ class cat{
     add_item(task){
         this.container.push(task);
     }
+
+    remove(taskid){
+        for(let i = 0; i < this.container.length; i++){
+            if(taskid === this.container[i].id){
+                this.container.splice(i, 1);
+                break;
+            }
+        }
+    }
 }
 
 (function() {
