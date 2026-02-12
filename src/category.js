@@ -1,6 +1,8 @@
 //category.js
 
 import {task_lib} from './library.js';
+import { create_proj_btn } from './UI.js';
+
 
 class cat{
     constructor(name){
@@ -18,7 +20,7 @@ class cat{
 
     remove(taskid){
         for(let i = 0; i < this.container.length; i++){
-            if(taskid === this.container[i].id){
+            if(taskid == this.container[i].id){
                 this.container.splice(i, 1);
                 break;
             }
@@ -27,11 +29,13 @@ class cat{
 }
 
 (function() {
-    task_lib.push(new cat('general'));
-    task_lib.push(new cat('work'));
+    task_lib.push(new cat('General'));
+    task_lib.push(new cat('Work'));
 
 })();
 export function add_category(name){
     let new_cat = new cat(name)
     task_lib.push(new_cat);
+    create_proj_btn(name);
+
 }

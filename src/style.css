@@ -4,6 +4,7 @@
     --priority-medium : ;
     --priority-high : ;
     --sidebar: rgb(31, 31, 31);
+    --tasks-bg: rgb(50, 50, 50);
 }
 
 body{
@@ -50,4 +51,53 @@ ul{
 
 .side-title{
     color:white;
+}
+
+.tasks{
+    width : 425px;
+    border-radius: 8px;
+    background-color: var(--tasks-bg);
+    color:white;
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    font-size:17px;
+    margin:10px;
+}
+#content{
+    padding:30px;
+}
+
+.due_date,
+.checklist{
+    margin-right:18px;
+}
+
+.left,
+.right{
+    display: flex;
+    align-items: center;
+}
+.task-holder{
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.low,
+.high,
+.med{
+    border:none;
+    border-left: 3px solid;
+}
+
+.low{
+    border-color: greenyellow;
+}
+.med{
+    border-color: orange;
+}
+.high{
+    border-color: red;
 }
