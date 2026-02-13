@@ -4,7 +4,7 @@ import {task_lib} from './library.js';
 import { create_proj_btn } from './UI.js';
 
 
-class cat{
+export class cat{
     constructor(name){
         this.category = name;
         this.container = [];

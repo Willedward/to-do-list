@@ -1,6 +1,6 @@
 //transforming info from modal to obj
 
-class task{
+export class task{
     constructor(title, due_date, desc, priority, category){
         this.title = title;
         this.date = due_date;

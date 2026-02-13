@@ -1,1 +1,153 @@
-<head><script defer src="main.js"></script></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do-List</title>
+<script defer src="main.js"></script></head>
+<body>
+    <div id="topbar">
+        <div class="wrapper">
+        <div class="topbar-title">General</div>
+        <div class="add-todo">
+            <button class = "add">+ To Do</button>
+        </div>
+        </div>
+    </div>
+    <div class="dialog-form">
+        <dialog id = "form">
+            <div class="dialog-title">
+                Create To-Do List
+            </div>
+            <form method = "dialog" id = "todo-form">
+                <div class="question-wrap">
+                    <label for = "task-title" required>Title: </label>
+                    <input type = "text" id = "task-title">
+                </div>
+                <div class="question-wrap">
+                    <label for = "due-date">Due Date: </label>
+                    <input type = "date" id = "due-date" required>
+                </div>
+                <div class="question-wrap">
+                    <label for = "priority">Priority</label>
+                    <select id = "priority">
+                        <option value = "low" selected>Low</option>
+                        <option value = "med">Medium</option>
+                        <option value = "high">High</option>
+                    </select>
+                </div>
+                <div class="question-wrap">
+                    <label for = "description"></label>
+                    <textarea placeholder="Notes..." id = "description"></textarea>
+                </div>
+                <div class="question-wrap">
+                    <label for = "category-select">Select Category</label>
+                    <select id = "category-select">
+                        <option value = "General" selected>General</option>
+                        <option value = "Work">Work</option>
+                    </select>
+                </div>
+                <button type = "button" class = "cancel-btn" id = 'cancel1'>Cancel</button>
+                <button type=  "submit">Submit</button>
+            </form>
+        </dialog>
+
+    </div>
+
+    <div class="dialog-edit">
+        <dialog id = "edit">
+            <div class="dialog-title">
+                Create To-Do List
+            </div>
+            <form method = "dialog" id = "todo-form-edit">
+                <div class="question-wrap">
+                    <label for = "task-title-edit" required>Title: </label>
+                    <input type = "text" id = "task-title-edit">
+                </div>
+                <div class="question-wrap">
+                    <label for = "due-date-edit">Due Date: </label>
+                    <input type = "date" id = "due-date-edit" required>
+                </div>
+                <div class="question-wrap">
+                    <label for = "priority-edit">Priority</label>
+                    <select id = "priority-edit">
+                        <option value = "low">Low</option>
+                        <option value = "med">Medium</option>
+                        <option value = "high">High</option>
+                    </select>
+                </div>
+                <div class="question-wrap">
+                    <label for = "description-edit"></label>
+                    <textarea placeholder="Notes..." id = "description-edit"></textarea>
+                </div>
+                <div class="question-wrap">
+                    <label for = "category-select-edit">Select Category</label>
+                    <select id = "category-select-edit">
+                        <option value = "General" selected>General</option>
+                        <option value = "Work">Work</option>
+                    </select>
+                </div>
+                <button type = "button" class = "delete-btn" id = 'del1'>Delete Todo</button>
+                <button type=  "submit">Save</button>
+            </form>
+        </dialog>
+
+    </div>
+
+    <div id="sidebar">
+        <div class="side-title">
+            To Do List
+        </div>
+        <div class="add-cat-side">
+            <button id = "add-cat">Add Category</button>
+        </div>
+        <ul class = "events">
+            <li class = 'categories'><button class = "cat-button">All</button></li>
+            <li class = 'categories'><button class = "cat-button">General</button></li>
+            <li class = 'categories'><button class = "cat-button">Work</button></li>
+        </ul>
+    </div>
+    <div class="cat">
+            
+            <dialog id = "category">
+                <div class="cat-dialog-title">
+                    Create New Category
+                </div>
+                <form method = "dialog" id = "cat-form">
+                    <div class="question-wrap">
+                        <label for = "cat-title">
+                            Category Title
+                        </label>
+                        <input type = "text" id = "cat-title" placeholder="work" required>
+                    </div>
+                    <button type = "button" class = "cancel-btn" id = 'cancel2'>Cancel</button>
+                    <button type = "submit">Submit</button>
+
+                </form>
+            </dialog>
+        </div>
+    <div id="content">
+        <div class="task-holder">
+            <div class="tasks">
+                <div class="left">
+                    <div class="checklist">
+                        <input type = "checkbox" class = "checker">
+                    </div>
+                    <div class="task-title">
+                        Clean the otter
+                    </div>
+                    
+                </div>
+                <div class="right">
+                    <div class="due_date">
+                        22 Feb 2026
+                    </div>
+                    <button class = "details">...</button>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

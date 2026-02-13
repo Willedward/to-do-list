@@ -5,7 +5,13 @@ import {task_lib, update_cat_location} from './library.js';
 import { add_category } from './category.js';
 import { create_task } from './addtodo.js';
 import { add_to_coll, find_task, remove_from_coll } from './library.js';
-import { render_task, delete_content, adding_choices_cat, display_event, show_modal, delete_task } from './UI.js';
+import { render_task, delete_content, adding_choices_cat, display_event, show_modal, delete_task, modify_task_ui } from './UI.js';
+import { update_localstorage, get_tasklib, load } from './storage.js';
+
+export function first_load(){
+    load();
+    display_each_event_task('All');
+}
 
 export function start(){
     const dialog = document.querySelector('#form');
@@ -30,8 +36,10 @@ export function see_detail(){
     let activeID = null;
     let curr_dom = null;
     let curr_task = null;
+    //get_tasklib();
     tasks.addEventListener('click', (e)=>{
         const btn = e.target.closest('.details');
+        if(!btn){return;}
         console.log(btn.id);
         const dom = btn.closest('.tasks');
         curr_dom = dom;
@@ -49,6 +57,7 @@ export function see_detail(){
         const curr_task = find_task(activeID);
         remove_from_coll(curr_task);
         delete_task(curr_dom);
+        update_localstorage(task_lib);
     });
     form.addEventListener('submit', (e)=>{
         e.preventDefault();
@@ -65,6 +74,7 @@ export function see_detail(){
         }
         console.log(curr_task);
         display_each_event_task(document.querySelector('.topbar-title').textContent);
+        update_localstorage(task_lib);
         console.log(document.querySelector('.topbar-title').textContent);
         form.reset();
         dialog.close();
@@ -82,6 +92,7 @@ export function submitted_form_todo(){
     form.addEventListener('submit', (e)=>{
         e.preventDefault();
         //collect data
+        //get_tasklib();
         const task_title = document.querySelector('#task-title').value;
         const date = document.querySelector('#due-date').value;
         const desc = document.querySelector('#description').value;
@@ -92,13 +103,14 @@ export function submitted_form_todo(){
         //send the obj made data into their respective arrays
 
         //sebelom di klasifikasi jadi each cat, bikin general dulu, nanti ada function buat cek masing masing cat terus run tasksnya pake rendertask
-
+        
         add_to_coll(new_task, category);
         render_task(new_task);
         console.log(new_task.get_title());
         console.log(task_lib);
         form.reset();
         dialog.close();
+        update_localstorage(task_lib);
     });
 };
 
@@ -111,14 +123,14 @@ export function submitted_form_cat(){
         //collect cat data
         const category_title = document.querySelector('#cat-title').value;
 
-
+        //get_tasklib();
         //make new cat and insert into the task_lib;
         add_category(category_title);
         adding_choices_cat(category_title);
         console.log(task_lib);
         form.reset();
         dialog_cat.close();
-
+        update_localstorage(task_lib);
     })
 }
 
@@ -190,6 +202,21 @@ export function display_each_event_task(category){
     }
 }
 
+
+export function task_particulars(){
+    see_detail();
+    const task_holder = document.querySelector('.task-holder');
+    task_holder.addEventListener('click', (e)=>{
+        const checker = e.target.closest('.checker');
+        if(!checker) return;
+        const tasks = e.target.closest('.tasks');
+        const title_to_scratch = tasks.querySelector('.task-title');
+        
+        const scratch = checker.checked;
+        modify_task_ui(scratch, title_to_scratch);
+        console.log(`${scratch} and ${title_to_scratch}`);
+    });
+}
 
 /*
 const rawDate = "2026-02-11";

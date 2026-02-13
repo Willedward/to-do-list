@@ -132,3 +132,14 @@ export function show_modal(curr_task){
     const curr_modal = document.getElementById('edit');
     curr_modal.showModal();
 }
+
+export function modify_task_ui(state, title_to_scratch){
+    console.log('success');
+    if(state == true){
+        title_to_scratch.classList.add('completed');
+        console.log('hello');}
+    else{
+        title_to_scratch.classList.remove('completed');
+    }
+
+}
