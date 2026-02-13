@@ -8,6 +8,10 @@ import { cat } from './category.js';
 
 export function load(){
     if(!localStorage.getItem('task_lib')){
+        task_lib.push(new cat('General'));
+        task_lib.push(new cat('Work'));
+        update_localstorage(task_lib);
+    return;
         return;
     }else{
         const parsed = JSON.parse(localStorage.getItem('task_lib'));
@@ -33,15 +37,7 @@ export function load(){
     
 //updating value of task lib
 
-export function get_tasklib(){
-    if(!localStorage.getItem('task_lib')){
-        return;
-    }else{
-        const parsed = JSON.parse(localStorage.getItem('task_lib'));
-        task_lib.length = 0;
-        
-    }
-}
+
 
 export function update_localstorage(new_tasklib){
     localStorage.removeItem('task_lib');

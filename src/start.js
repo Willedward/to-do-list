@@ -76,6 +76,7 @@ export function see_detail(){
         display_each_event_task(document.querySelector('.topbar-title').textContent);
         update_localstorage(task_lib);
         console.log(document.querySelector('.topbar-title').textContent);
+        console.log(task_lib);
         form.reset();
         dialog.close();
         //dont forget if change cat, need to manually change the location of task_lib

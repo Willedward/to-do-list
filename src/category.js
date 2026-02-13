@@ -28,11 +28,6 @@ export class cat{
     }
 }
 
-(function() {
-    task_lib.push(new cat('General'));
-    task_lib.push(new cat('Work'));
-
-})();
 export function add_category(name){
     let new_cat = new cat(name)
     task_lib.push(new_cat);
