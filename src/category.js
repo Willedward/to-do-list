@@ -29,6 +29,8 @@ export class cat{
 }
 
 export function add_category(name){
+    if (task_lib.some(c => c.return_name() === name)) return;
+
     let new_cat = new cat(name)
     task_lib.push(new_cat);
     create_proj_btn(name);

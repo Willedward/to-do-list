@@ -113,6 +113,7 @@ export function submitted_form_todo(){
         dialog.close();
         update_localstorage(task_lib);
     });
+    console.log(task_lib.map(c => c.return_name()))
 };
 
 export function submitted_form_cat(){
@@ -133,6 +134,7 @@ export function submitted_form_cat(){
         dialog_cat.close();
         update_localstorage(task_lib);
     })
+    console.log(task_lib.map(c => c.return_name()))
 }
 
 export function cancel_form(){

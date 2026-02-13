@@ -2,13 +2,14 @@
 import {greeting} from './test.js';
 import './style.css';
 
-import {start, submitted_form_todo, submitted_form_cat, cancel_form, change_event, see_detail, first_load, task_particulars} from './start.js';
+import {start, submitted_form_todo, submitted_form_cat, cancel_form, change_event, see_detail, first_load, task_particulars, display_each_event_task} from './start.js';
 import { renderSidebar } from './UI.js';
 import { load } from './storage.js';
 document.addEventListener("DOMContentLoaded", () => {
   
+  load();
   renderSidebar();
-  first_load();
+  display_each_event_task('All');
   start();
   submitted_form_todo();
     cancel_form();

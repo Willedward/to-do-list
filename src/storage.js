@@ -1,18 +1,20 @@
 //first time loading
 //storage.js
 import { task_lib } from "./library.js";
-import { display_each_event_task } from "./start.js";
 import {task} from './addtodo.js';
 import { cat } from './category.js';
+import { rebuild_sidebar_and_select } from "./UI.js";
  
 
 export function load(){
+    
+    task_lib.length = 0;
     if(!localStorage.getItem('task_lib')){
         task_lib.push(new cat('General'));
         task_lib.push(new cat('Work'));
         update_localstorage(task_lib);
     return;
-        return;
+        
     }else{
         const parsed = JSON.parse(localStorage.getItem('task_lib'));
         task_lib.length = 0;
@@ -31,7 +33,7 @@ export function load(){
         });
         task_lib.push(rebuiltCat);
     });
-
+    rebuild_sidebar_and_select();
     }
 };
     
@@ -39,7 +41,7 @@ export function load(){
 
 
 
-export function update_localstorage(new_tasklib){
-    localStorage.removeItem('task_lib');
-    localStorage.setItem('task_lib', JSON.stringify(new_tasklib));
+export function update_localstorage(){
+    localStorage.setItem('task_lib', JSON.stringify(task_lib));
+    rebuild_sidebar_and_select();
 }

@@ -1,6 +1,7 @@
 //ui.js
 import {format, parseISO } from 'date-fns';
 import { find_task } from './library.js';
+import { task_lib } from './library.js';
 export function create_proj_btn(name){
     const events = document.querySelector('.events');
     if(!events){
@@ -142,4 +143,22 @@ export function modify_task_ui(state, title_to_scratch){
         title_to_scratch.classList.remove('completed');
     }
 
+}
+
+export function rebuild_sidebar_and_select() {
+    const events = document.querySelector('.events');
+    const select = document.querySelector('#category-select');
+
+    events.innerHTML = '';
+    select.innerHTML = '';
+    create_proj_btn('All');
+    console.log(task_lib);
+    task_lib.forEach(cat => {
+        create_proj_btn(cat.return_name());
+
+        const option = document.createElement('option');
+        option.value = cat.return_name();
+        option.textContent = cat.return_name();
+        select.appendChild(option);
+    });
 }
